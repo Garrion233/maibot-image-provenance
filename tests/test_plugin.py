@@ -102,7 +102,7 @@ class PluginConfigTests(unittest.TestCase):
         manifest = json.loads((ROOT / "_manifest.json").read_text(encoding="utf-8"))
         self.assertEqual(manifest["manifest_version"], 2)
         self.assertEqual(manifest["id"], "github.garrion233.image-provenance")
-        self.assertEqual(manifest["version"], "0.1.0")
+        self.assertEqual(manifest["version"], "0.1.1")
         self.assertEqual(manifest["host_application"], {"min_version": "1.5.0", "max_version": "1.5.99"})
         self.assertEqual(manifest["sdk"]["min_version"], "2.24.0")
         self.assertIn("message.get_by_id", manifest["capabilities"])

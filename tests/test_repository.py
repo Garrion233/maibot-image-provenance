@@ -64,6 +64,10 @@ class RepositoryTests(unittest.TestCase):
         self.assertFalse(any(path.name.lower() == "logo.png" for path in ROOT.rglob("*")))
         self.assertFalse((ROOT / "webui.json").exists())
 
+    def test_module_exposes_create_plugin_factory(self):
+        self.assertTrue(callable(getattr(plugin, "create_plugin", None)))
+        self.assertIsInstance(plugin.create_plugin(), plugin.ImageProvenancePlugin)
+
 
 if __name__ == "__main__":
     unittest.main()
