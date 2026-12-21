@@ -11,7 +11,7 @@ python -B -m unittest discover -s tests
 
 （使用安装了 MaiBot 1.5.0 依赖的 Python 环境，例如 MaiBot 的 `.venv`。）
 
-- 结果：**63 tests OK**（最新一次 0.426 秒）
+- 结果：**64 tests OK**（最新一次 0.363 秒）
 - 网络：**没有调用真实 OpenAI / Sightengine API**；所有 HTTP 都使用注入的 fake transport 或 fake urllib opener。
 
 ## 覆盖
@@ -52,11 +52,13 @@ report-guard 指出的重合已全部重写，不是换标点或改词序：
 - 连续相同归一化行：最多 **3 行**（`sightengine_client.py` 的文档字符串结尾 + `from __future__ import annotations` + `import asyncio`；其余为 0–2 行 import/声明），没有逻辑块。
 - 长度 ≥8 字符的共享中文连续段：**0**。
 - 剩余 ≥20 字符的归一化公共块：均为通用 import / 标准库调用 / 异常处理 / HTTP multipart 协议字面量 / API 端点与文档 URL / 方法签名等；最长 65 字符是 Sightengine 端点 URL 常量 `https://api.sightengine.com/1.0/check.json`，另一处 54 字符为 Python 标准库 import 序列。用户文案与响应解析逻辑没有共享长块。
-- 测试数由 59 增至 **63**（新增 3 个独立重写指纹检查 + 1 个安全提示/可移植测试命令检查），全通过。
+- 测试数由 59 增至 **63**（新增 3 个独立重写指纹检查 + 1 个安全提示/可移植测试命令检查），全通过；8004 烟测后又新增 `create_plugin` 工厂防回归测试，**64 tests OK**。
 
 ## 额外本地校验（不联网）
 
 - 使用 MaiBot 1.5.0 的 `ManifestValidator(host_version="1.5.0", sdk_version="2.24.0")` 校验 `_manifest.json`：**valid True，errors []，warnings []**。
 - `config_schema.json` 由 `ImageProvenancePlugin().get_webui_config_schema(...)` 重新生成，sections = plugin / openai / sightengine。
 - 插件 `get_components()`：COMMAND `ai_image_provenance`（public）、TOOL `image_provenance_check`（visibility=visible）。
-- 未启动真实 MaiBot 实例、未修改 8002 / 8004 或 topic-silence-guard 仓库。
+- 8004 隔离实例烟测（2026-12-21）：v0.1.0 缺 `create_plugin` 工厂 → 已补；重启后 7 个插件加载成功，runtime API 确认 tool/command 注册。
+- 无 API Key 烟测：3 张用户图 `/AI吗` 均走通取图并回缺 Key；自然语言问图时 Planner 实际调用 image_provenance_check（返回缺 Key）；未发真实 API 请求。
+- 未修改 8002 或 topic-silence-guard 仓库。

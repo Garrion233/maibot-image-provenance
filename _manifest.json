@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "id": "github.garrion233.image-provenance",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "name": "图片来源凭证 | Image Provenance",
   "description": "检查图片中的 OpenAI 来源信号（C2PA 内容凭证、SynthID 水印）；可选 Sightengine 补充评分。",
   "author": {
