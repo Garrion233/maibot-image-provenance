@@ -411,3 +411,8 @@ class ImageProvenancePlugin(MaiBotPlugin):
         if isinstance(result, dict):
             return bool(result.get("sent"))
         return bool(result)
+
+
+def create_plugin() -> ImageProvenancePlugin:
+    """创建图片来源凭证插件实例。"""
+    return ImageProvenancePlugin()
