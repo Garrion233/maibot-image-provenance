@@ -1,0 +1,41 @@
+{
+  "manifest_version": 2,
+  "id": "github.garrion233.image-provenance",
+  "version": "0.1.0",
+  "name": "图片来源凭证 | Image Provenance",
+  "description": "检查图片中的 OpenAI 来源信号（C2PA 内容凭证、SynthID 水印）；可选 Sightengine 补充评分。",
+  "author": {
+    "name": "Garrion233",
+    "url": "https://github.com/Garrion233"
+  },
+  "license": "MIT",
+  "urls": {
+    "repository": "https://github.com/Garrion233/maibot-image-provenance",
+    "homepage": "https://github.com/Garrion233/maibot-image-provenance",
+    "documentation": "https://github.com/Garrion233/maibot-image-provenance/blob/main/README.md",
+    "issues": "https://github.com/Garrion233/maibot-image-provenance/issues"
+  },
+  "host_application": {
+    "min_version": "1.5.0",
+    "max_version": "1.5.99"
+  },
+  "sdk": {
+    "min_version": "2.24.0",
+    "max_version": "2.99.99"
+  },
+  "dependencies": [],
+  "capabilities": [
+    "send.text",
+    "message.get_by_id",
+    "maisaka.context.resolve_image",
+    "image.get_by_hash"
+  ],
+  "i18n": {
+    "default_locale": "zh-CN",
+    "supported_locales": [
+      "zh-CN"
+    ]
+  },
+  "plugin_type": "automation",
+  "changelog": "CHANGELOG.md"
+}

@@ -1,0 +1,19 @@
+[plugin]
+enabled = false
+config_version = "0.1.0"
+
+[openai]
+api_key = ""
+api_base = "https://api.openai.com/v1"
+timeout_seconds = 30
+proxy = ""
+use_env_proxy = true
+ssl_verify = true
+ca_bundle = ""
+max_images_per_message = 1
+show_details = false
+
+[sightengine]
+enabled = false
+api_user = ""
+api_secret = ""
